@@ -456,25 +456,10 @@ a.chip:hover{background:#f3e6cf;transform:translateY(-2px)}
     onUpdate:function(self){ setClock(self.progress); }
   });
 
-  /* headlines: word-by-word rise (words only; Arabic letters never split) */
+  /* headlines: fade + rise as one block */
   document.querySelectorAll('.band h1, .band h2').forEach(function(h){
-    var parts=[];
-    Array.prototype.slice.call(h.childNodes).forEach(function(n){
-      if(n.nodeType===3){
-        n.textContent.split(/(\s+)/).forEach(function(w){
-          if(!w.trim()){ if(w) parts.push(document.createTextNode(' ')); return; }
-          var sp=document.createElement('span'); sp.className='w'; sp.textContent=w; parts.push(sp);
-        });
-      } else if(n.tagName==='BR'){ parts.push(n); }
-      else { n.classList.add('w'); parts.push(n); }
-    });
-    h.innerHTML=''; parts.forEach(function(p){ h.appendChild(p); });
-  });
-  document.querySelectorAll('.band h1, .band h2').forEach(function(h){
-    gsap.from(h.querySelectorAll('.w'),{
-      y:'0.9em', autoAlpha:0, duration:0.9, ease:'power3.out', stagger:0.07,
-      scrollTrigger:{trigger:h, start:'top 86%'}
-    });
+    gsap.from(h,{y:26, autoAlpha:0, duration:0.9, ease:'power3.out',
+      scrollTrigger:{trigger:h, start:'top 86%'}});
   });
 
   /* kicker line draws in */
@@ -518,19 +503,17 @@ a.chip:hover{background:#f3e6cf;transform:translateY(-2px)}
   });
 
   /* menu board: paper drops, items write in */
-  gsap.from('.boardpaper',{autoAlpha:0, y:70, rotate:-1.5, duration:1.1, ease:'power3.out',
+  gsap.from('.boardpaper',{autoAlpha:0, y:70, duration:1.1, ease:'power3.out',
     scrollTrigger:{trigger:'.boardpaper', start:'top 82%'}});
   gsap.from('.boardpaper .item',{autoAlpha:0, x:30, duration:.6, ease:'power2.out', stagger:.12,
     scrollTrigger:{trigger:'.boardpaper .item', start:'top 85%'}});
   gsap.from('.boardnote',{autoAlpha:0, duration:.8, delay:.4,
     scrollTrigger:{trigger:'.boardnote', start:'top 92%'}});
 
-  /* polaroids drift with scroll + drop in */
+  /* polaroids drop in */
   gsap.utils.toArray('.polaroid').forEach(function(p,i){
     gsap.from(p,{autoAlpha:0, y:60, rotate:(i%2? 8:-8), duration:.9, ease:'power3.out', delay:i*.12,
       scrollTrigger:{trigger:'.polaroids', start:'top 85%'}});
-    gsap.to(p,{y:(i%2? -14: 10), rotate:(i%2? 3.5:-3), ease:'none',
-      scrollTrigger:{trigger:p, start:'top bottom', end:'bottom top', scrub:1.2}});
   });
 
   /* counters */
