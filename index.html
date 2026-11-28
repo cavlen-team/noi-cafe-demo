@@ -194,6 +194,31 @@ footer a{color:var(--glow);text-decoration:none}
   .steam{display:none}
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
+
+/* ===== motion layer (only decorative; content never hidden without JS) ===== */
+.motion-ok .w{display:inline-block;will-change:transform,opacity}
+.motion-ok .px-wrap{overflow:hidden}
+.motion-ok [data-px]{will-change:transform}
+.motion-ok [data-clip]{will-change:clip-path,transform}
+.polaroid{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.polaroid:hover{transform:rotate(0deg) translateY(-10px) scale(1.03) !important;box-shadow:0 30px 60px -20px rgba(44,30,18,.45);z-index:2;position:relative}
+.chip{transition:background .25s,transform .25s}
+a.chip:hover{background:#f3e6cf;transform:translateY(-2px)}
+.facts .chip:hover{background:#e2e8d2}
+.glink{position:relative}
+.glink::after{content:"";position:absolute;bottom:-3px;inset-inline-start:0;width:100%;height:2px;background:currentColor;transform:scaleX(1);transform-origin:inline-start;transition:transform .3s}
+.glink:hover::after{transform:scaleX(.4)}
+.quote{transition:transform .3s,box-shadow .3s}
+.quote:hover{transform:translateY(-4px);box-shadow:0 26px 55px -20px rgba(44,30,18,.4)}
+.item{transition:background .25s}
+.item:hover{background:rgba(185,111,49,.07)}
+.scrollhint{display:flex;align-items:center;gap:.6rem;margin-top:2.2rem;color:var(--ink-soft);font-weight:700;font-size:.9rem}
+.scrollhint .line{width:2px;height:44px;background:rgba(44,30,18,.25);position:relative;overflow:hidden;border-radius:2px}
+.scrollhint .line::after{content:"";position:absolute;inset-inline:0;top:-40%;height:40%;background:var(--caramel);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{top:-40%}70%,100%{top:110%}}
+.clock{transition:transform .3s}
+.clock.pulse{animation:pulse .6s ease}
+@keyframes pulse{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -216,10 +241,11 @@ footer a{color:var(--glow);text-decoration:none}
       <p class="lead" style="margin-top:.8rem">على كارت البراند نفسه مكتوب
       <span dir="ltr" style="font-weight:800">"Here is the best part of your day"</span> —
       والصفحة دي مبنية على كلمتهم: شوف أنهي جزء من يومك مكانه هنا.</p>
-      <div class="stamp18" aria-label="مفتوح من 7 صباحاً لـ 1 بالليل"><span><b>18</b>ساعة كل يوم<br>7 ص — 1 م</span></div>
+      <div class="stamp18" aria-label="مفتوح من 7 صباحاً لـ 1 بالليل"><span><b data-count="18">18</b>ساعة كل يوم<br>7 ص — 1 م</span></div>
+      <div class="scrollhint" aria-hidden="true"><span class="line"></span>اسكرول… اليوم لسه في أوله</div>
     </div>
     <div class="hero-photo">
-      <img class="main" src="a/morning.webp" alt="فنجانين قهوة بالرسمة على ترابيزة نوي" fetchpriority="high">
+      <img class="main" data-clip src="a/morning.webp" alt="فنجانين قهوة بالرسمة على ترابيزة نوي" fetchpriority="high">
       <div class="steam" aria-hidden="true"><i></i><i></i></div>
       <span class="ring" aria-hidden="true"></span>
       <figure class="brandcard">
@@ -233,7 +259,7 @@ footer a{color:var(--glow);text-decoration:none}
 <!-- ============ 12:00 PM ============ -->
 <section class="band" id="noon" data-hour="12">
   <div class="wrap">
-    <img class="top-photo" src="a/quiet.webp" alt="قعدة هادية بالنباتات داخل الكافيه" loading="lazy">
+    <img class="top-photo" data-clip src="a/quiet.webp" alt="قعدة هادية بالنباتات داخل الكافيه" loading="lazy">
     <div class="cols">
       <div>
         <span class="kicker">الضهر — الساعة 12:00</span>
@@ -250,8 +276,8 @@ footer a{color:var(--glow);text-decoration:none}
         <p class="craft-note">الـ V60 بيتظبط بالميزان والمؤقت. القهوة هنا شغلانة، مش عادية.</p>
       </div>
       <div class="pair">
-        <img src="a/craft.webp" alt="تحضير قهوة V60 بالميزان" loading="lazy">
-        <img src="a/noon.webp" alt="لاتيه بالرسمة على ترابيزة خشب" loading="lazy">
+        <img data-px="-1" src="a/craft.webp" alt="تحضير قهوة V60 بالميزان" loading="lazy">
+        <img data-px="1" src="a/noon.webp" alt="لاتيه بالرسمة على ترابيزة خشب" loading="lazy">
       </div>
     </div>
   </div>
@@ -296,11 +322,11 @@ footer a{color:var(--glow);text-decoration:none}
         </div>
       </div>
       <div class="imgs">
-        <img src="a/milkshakes.webp" alt="كوباين ميلك شيك على ترابيزة" loading="lazy">
-        <img src="a/iced.webp" alt="مشروبات نوي المثلجة بأكواب البراند" loading="lazy">
+        <img data-px="-1" src="a/milkshakes.webp" alt="كوباين ميلك شيك على ترابيزة" loading="lazy">
+        <img data-px="1" src="a/iced.webp" alt="مشروبات نوي المثلجة بأكواب البراند" loading="lazy">
       </div>
     </div>
-    <img class="wide" src="a/wide.webp" alt="الكافيه من جوا بالليل — ترابيزات وإضاءة دافية" loading="lazy">
+    <img class="wide" data-clip src="a/wide.webp" alt="الكافيه من جوا بالليل — ترابيزات وإضاءة دافية" loading="lazy">
   </div>
 </section>
 
@@ -309,9 +335,9 @@ footer a{color:var(--glow);text-decoration:none}
   <div class="wrap">
     <span class="kicker">كلام الناس</span>
     <div class="scoreline">
-      <span class="big">4.6</span>
+      <span class="big" data-count="4.6" data-dec="1">4.6</span>
       <span class="stars" aria-hidden="true">★★★★★</span>
-      <span class="meta">من 245 تقييم حقيقي<br>على خرائط جوجل</span>
+      <span class="meta">من <b data-count="245">245</b> تقييم حقيقي<br>على خرائط جوجل</span>
     </div>
     <div class="quotes">
       <div class="quote">
@@ -398,41 +424,151 @@ footer a{color:var(--glow);text-decoration:none}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var spoon = document.getElementById('spoon');
   var label = document.getElementById('clockLabel');
-  function fmt(t){ // t in hours, 7..25
+  var clock = document.querySelector('.clock');
+  function fmt(t){
     var h = Math.floor(t), m = Math.round((t-h)*60);
     if(m===60){h++;m=0;}
     var disp = h%12; if(disp===0) disp=12;
     var suf = (h>=12) ? 'م' : 'ص';
     return disp + ':' + String(m).padStart(2,'0') + ' ' + suf;
   }
+  var lastHour = 7;
   function setClock(p){
-    var t = 7 + p*18; // 7AM -> 1AM(+1)
+    var t = 7 + p*18;
     if(spoon) spoon.setAttribute('transform','rotate(' + (p*540) + ' 50 50)');
     if(label) label.textContent = fmt(t);
+    var h = Math.floor(t);
+    if(h !== lastHour && clock){
+      lastHour = h;
+      clock.classList.remove('pulse');
+      void clock.offsetWidth;
+      clock.classList.add('pulse');
+    }
   }
   setClock(0);
   if(reduce || !window.gsap){ return; }
   document.documentElement.classList.add('motion-ok');
   gsap.registerPlugin(ScrollTrigger);
 
-  // the day passes as you scroll
+  /* the day passes as you scroll */
   ScrollTrigger.create({
     trigger: document.body, start:'top top', end:'bottom bottom', scrub:0.6,
     onUpdate:function(self){ setClock(self.progress); }
   });
 
-  // chapter reveals
-  gsap.utils.toArray('.band .kicker, .band h1, .band h2, .band .lead, .hero-photo, #noon .top-photo, #noon .pair img, .facts .chip, .boardpaper, .polaroid, #evening .imgs img, #evening .wide, .quote, .scoreline, #night .hero, .practical').forEach(function(el){
-    gsap.from(el,{
-      y:44, autoAlpha:0, duration:1, ease:'power3.out',
-      scrollTrigger:{trigger:el, start:'top 88%'}
+  /* headlines: word-by-word rise (words only; Arabic letters never split) */
+  document.querySelectorAll('.band h1, .band h2').forEach(function(h){
+    var parts=[];
+    Array.prototype.slice.call(h.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        n.textContent.split(/(\s+)/).forEach(function(w){
+          if(!w.trim()){ if(w) parts.push(document.createTextNode(' ')); return; }
+          var sp=document.createElement('span'); sp.className='w'; sp.textContent=w; parts.push(sp);
+        });
+      } else if(n.tagName==='BR'){ parts.push(n); }
+      else { n.classList.add('w'); parts.push(n); }
+    });
+    h.innerHTML=''; parts.forEach(function(p){ h.appendChild(p); });
+  });
+  document.querySelectorAll('.band h1, .band h2').forEach(function(h){
+    gsap.from(h.querySelectorAll('.w'),{
+      y:'0.9em', autoAlpha:0, duration:0.9, ease:'power3.out', stagger:0.07,
+      scrollTrigger:{trigger:h, start:'top 86%'}
     });
   });
 
-  // brand card gentle float
-  gsap.to('.brandcard',{rotate:-2,y:-8,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1});
-  // stamp slow spin
-  gsap.to('.stamp18',{rotate:368,duration:60,ease:'none',repeat:-1});
+  /* kicker line draws in */
+  gsap.utils.toArray('.kicker').forEach(function(k){
+    gsap.from(k,{autoAlpha:0, x:-18, duration:.7, ease:'power2.out',
+      scrollTrigger:{trigger:k, start:'top 90%'}});
+  });
+
+  /* big photos: clip + settle */
+  gsap.utils.toArray('[data-clip]').forEach(function(img){
+    gsap.fromTo(img,
+      {clipPath:'inset(12% 12% 12% 12% round 60px)', scale:1.12},
+      {clipPath:'inset(0% 0% 0% 0% round 30px)', scale:1, duration:1.3, ease:'power3.out',
+       scrollTrigger:{trigger:img, start:'top 82%'}});
+  });
+
+  /* parallax pairs (opposite drift) */
+  gsap.utils.toArray('[data-px]').forEach(function(img){
+    var dir = parseFloat(img.getAttribute('data-px')) || 1;
+    gsap.fromTo(img,{y:dir*36},{y:dir*-36, ease:'none',
+      scrollTrigger:{trigger:img, start:'top bottom', end:'bottom top', scrub:0.8}});
+  });
+
+  /* hero elements on load */
+  gsap.from('.brandcard',{autoAlpha:0, y:40, rotate:-14, duration:1.1, ease:'back.out(1.6)', delay:.35});
+  gsap.from('.stamp18',{autoAlpha:0, scale:.4, rotate:-40, duration:1, ease:'back.out(2)', delay:.6});
+  gsap.from('.scrollhint',{autoAlpha:0, y:14, duration:.8, delay:1});
+  gsap.from('#morning .lead',{autoAlpha:0, y:26, stagger:.14, duration:.9, ease:'power3.out', delay:.2});
+
+  /* band leads (non-hero) */
+  gsap.utils.toArray('#noon .lead, #evening .lead, .craft-note').forEach(function(el){
+    gsap.from(el,{autoAlpha:0, y:26, duration:.9, ease:'power3.out',
+      scrollTrigger:{trigger:el, start:'top 88%'}});
+  });
+
+  /* fact chips pop in */
+  gsap.utils.toArray('.facts').forEach(function(f){
+    gsap.from(f.querySelectorAll('.chip'),{autoAlpha:0, scale:.6, y:12, duration:.5,
+      ease:'back.out(2.2)', stagger:.07,
+      scrollTrigger:{trigger:f, start:'top 88%'}});
+  });
+
+  /* menu board: paper drops, items write in */
+  gsap.from('.boardpaper',{autoAlpha:0, y:70, rotate:-1.5, duration:1.1, ease:'power3.out',
+    scrollTrigger:{trigger:'.boardpaper', start:'top 82%'}});
+  gsap.from('.boardpaper .item',{autoAlpha:0, x:30, duration:.6, ease:'power2.out', stagger:.12,
+    scrollTrigger:{trigger:'.boardpaper .item', start:'top 85%'}});
+  gsap.from('.boardnote',{autoAlpha:0, duration:.8, delay:.4,
+    scrollTrigger:{trigger:'.boardnote', start:'top 92%'}});
+
+  /* polaroids drift with scroll + drop in */
+  gsap.utils.toArray('.polaroid').forEach(function(p,i){
+    gsap.from(p,{autoAlpha:0, y:60, rotate:(i%2? 8:-8), duration:.9, ease:'power3.out', delay:i*.12,
+      scrollTrigger:{trigger:'.polaroids', start:'top 85%'}});
+    gsap.to(p,{y:(i%2? -14: 10), rotate:(i%2? 3.5:-3), ease:'none',
+      scrollTrigger:{trigger:p, start:'top bottom', end:'bottom top', scrub:1.2}});
+  });
+
+  /* counters */
+  gsap.utils.toArray('[data-count]').forEach(function(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec')||'0',10);
+    var obj = {v:0};
+    gsap.to(obj,{v:target, duration:1.6, ease:'power2.out',
+      scrollTrigger:{trigger:el, start:'top 90%'},
+      onUpdate:function(){ el.textContent = obj.v.toFixed(dec); },
+      onComplete:function(){ el.textContent = target.toFixed(dec).replace(/\.0+$/,''); }});
+  });
+
+  /* quotes slide in alternately */
+  gsap.utils.toArray('.quote').forEach(function(q,i){
+    gsap.from(q,{autoAlpha:0, x:(i%2? -46:46), y:24, rotate:(i%2? -1:1), duration:.9, ease:'power3.out',
+      scrollTrigger:{trigger:q, start:'top 88%'}});
+  });
+  gsap.from('.scoreline .stars',{autoAlpha:0, scale:.3, duration:.8, ease:'back.out(2.5)', delay:.3,
+    scrollTrigger:{trigger:'.scoreline', start:'top 85%'}});
+
+  /* night: hero rises, card slides, buttons cascade */
+  gsap.from('#night .hero',{autoAlpha:0, y:80, duration:1.2, ease:'power3.out',
+    scrollTrigger:{trigger:'#night .hero', start:'top 85%'}});
+  gsap.from('.practical',{autoAlpha:0, y:60, duration:1, ease:'power3.out',
+    scrollTrigger:{trigger:'.practical', start:'top 88%'}});
+  gsap.from('.ctas .btn',{autoAlpha:0, y:24, stagger:.12, duration:.6, ease:'power2.out',
+    scrollTrigger:{trigger:'.ctas', start:'top 92%'}});
+  gsap.from('.plist li',{autoAlpha:0, x:24, stagger:.1, duration:.6, ease:'power2.out',
+    scrollTrigger:{trigger:'.plist', start:'top 88%'}});
+
+  /* evening wide photo slow push */
+  gsap.fromTo('#evening .wide',{scale:1.06},{scale:1, ease:'none',
+    scrollTrigger:{trigger:'#evening .wide', start:'top bottom', end:'bottom top', scrub:1}});
+
+  /* ambient: brand card float + stamp spin */
+  gsap.to('.brandcard',{y:-8, duration:2.6, ease:'sine.inOut', yoyo:true, repeat:-1});
+  gsap.to('.stamp18 > span',{rotate:360, duration:60, ease:'none', repeat:-1});
 })();
 </script>
 </body>
